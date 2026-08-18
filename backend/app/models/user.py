@@ -15,6 +15,8 @@ class User(Base):
     nickname = Column(String(50))
     avatar = Column(String(500))
     bio = Column(String(500))
+    # 角色：admin=管理员，user=普通用户。默认普通用户，管理员账号只能由数据库手动插入或后台创建
+    role = Column(String(20), default="user", nullable=False)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

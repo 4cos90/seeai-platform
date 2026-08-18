@@ -16,8 +16,15 @@ const navLinks = [
   { name: 'Works', path: '/works', label: '作品广场' },
 ]
 
+// 登录/注册页本身不应作为 redirect，避免 URL 层层嵌套
+function safeRedirect(): string {
+  const path = route.path
+  if (path === '/login' || path === '/register') return '/'
+  return route.fullPath
+}
+
 function goLogin() {
-  router.push({ path: '/login', query: { redirect: route.fullPath } })
+  router.push({ path: '/login', query: { redirect: safeRedirect() } })
 }
 
 function goRegister() {
@@ -111,11 +118,7 @@ onMounted(() => {
 
     <!-- 主体 -->
     <el-main class="layout-main">
-      <router-view v-slot="{ Component, route: routeVal }">
-        <transition name="fade" mode="out-in">
-          <component :is="Component" :key="routeVal.fullPath" />
-        </transition>
-      </router-view>
+      <router-view />
     </el-main>
 
     <!-- 底部 -->
@@ -269,15 +272,6 @@ onMounted(() => {
 .footer-right p {
   margin: 0;
   font-size: 13px;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
 }
 
 @media (max-width: 768px) {

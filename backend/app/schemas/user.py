@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Literal
 from pydantic import BaseModel, EmailStr, Field
 
 
@@ -12,6 +12,7 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str = Field(..., min_length=6, max_length=128)
+    # 注意：不暴露 role 字段，注册接口创建的永远是普通用户，管理员账号只能手动插入
 
 
 class UserLogin(BaseModel):
@@ -28,6 +29,7 @@ class UserUpdate(BaseModel):
 class UserResponse(UserBase):
     id: int
     avatar: Optional[str] = None
+    role: Literal["admin", "user"] = "user"
     is_active: bool
     created_at: datetime
 

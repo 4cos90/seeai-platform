@@ -22,7 +22,9 @@ async function submit() {
   try {
     await userStore.login(form.username.trim(), form.password)
     ElMessage.success('登录成功')
-    const redirect = (route.query.redirect as string) || '/'
+    const raw = (route.query.redirect as string) || '/'
+    // 防止 redirect 指向登录/注册页造成循环跳转
+    const redirect = raw === '/login' || raw === '/register' ? '/' : raw
     router.replace(redirect)
   } catch (e: any) {
     // 错误拦截器已提示

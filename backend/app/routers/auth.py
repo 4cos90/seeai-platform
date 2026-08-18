@@ -35,6 +35,8 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
         nickname=user_in.nickname or user_in.username,
         bio=user_in.bio,
         hashed_password=get_password_hash(user_in.password),
+        # 强制设置为普通用户，管理员账号只能通过数据库手动插入
+        role="user",
     )
     db.add(user)
     db.commit()

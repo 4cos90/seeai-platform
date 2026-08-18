@@ -7,6 +7,7 @@ export interface UserInfo {
   nickname?: string
   avatar?: string
   bio?: string
+  role: 'admin' | 'user'
   is_active: boolean
   created_at: string
 }
